@@ -1,0 +1,322 @@
+/* Custom custom styling that isn't handled by standard Tailwind utilities */
+
+:root {
+  --brand-primary: #cbd5e1;
+  --brand-green: #4ade80;
+  --brand-dark: #1e293b;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient text */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0.5));
+}
+
+/* Custom scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GSAP Reveal initial state */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Carousel Layout */
+.carousel-container {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-card {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   NAVBAR – Reference-Match Styles
+   ========================================================= */
+
+/* Navbar bar */
+#navbar {
+  background: transparent;
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    padding 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Scrolled state */
+#navbar.nav-scrolled {
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Default (top) state */
+#navbar.nav-default {
+  background: transparent;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+/* Inner flex row: fixed height so it never shifts */
+.navbar-inner {
+  height: 56px;
+}
+
+/* Logo */
+.navbar-logo {
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.navbar-logo:hover {
+  opacity: 0.85;
+}
+
+/* ── Desktop nav links ── */
+.nav-link {
+  position: relative;
+  font-size: 0.875rem;       /* 14px – matches reference */
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding-bottom: 2px;
+  transition: color 0.22s ease;
+  white-space: nowrap;
+}
+
+/* Underline slide-in on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active link style */
+.nav-link.active {
+  color: #ffffff;
+}
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ── Registration pill button ── */
+.nav-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.25rem;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  border: 1.5px solid #ffffff;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.15s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-register-btn:hover {
+  background: #e4e4e4;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.nav-register-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Hamburger button ── */
+#hamburger-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 60;
+}
+
+.hamburger-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transform-origin: center;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.3s ease,
+    width     0.3s ease;
+}
+
+/* Hamburger → X animation */
+#hamburger-btn.open .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+#hamburger-btn.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+#hamburger-btn.open .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile menu drawer ── */
+.mobile-menu-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity    0.28s ease;
+  opacity: 0;
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.mobile-menu-drawer.open {
+  max-height: 480px;
+  opacity: 1;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+/* Mobile link items */
+.mobile-nav-link {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.70);
+  text-decoration: none;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobile-nav-link:last-of-type {
+  border-bottom: none;
+}
+
+.mobile-nav-link:hover {
+  color: #ffffff;
+  padding-left: 6px;
+}
+
+/* Registration button inside mobile menu */
+.mobile-register-btn {
+  margin-top: 1.25rem;
+  width: 100%;
+  text-align: center;
+  padding: 0.65rem 1.25rem;
+}
+
+/* ── Responsive adjustments ── */
+
+/* 320px – 767px: Mobile */
+@media (max-width: 767px) {
+  .navbar-inner {
+    height: 52px;
+  }
+  .navbar-logo span {
+    font-size: 1.2rem;
+  }
+}
+
+/* 768px – 1023px: Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navbar-inner {
+    height: 56px;
+  }
+}
+
+/* 1024px+: Desktop – hamburger hidden, desktop links visible */
+@media (min-width: 1024px) {
+  .mobile-menu-drawer {
+    display: none !important;
+  }
+  #hamburger-btn {
+    display: none !important;
+  }
+}
+
+/* 1440px+: Large desktop – slightly more comfortable link spacing */
+@media (min-width: 1440px) {
+  #nav-desktop-links {
+    gap: 2.25rem;
+  }
+  .navbar-inner {
+    height: 60px;
+  }
+}
+
+/* 1920px+: Ultra-wide – constrain max-width naturally via max-w-7xl */
+@media (min-width: 1920px) {
+  #navbar > div {
+    max-width: 1400px;
+  }
+}
+
+/* Smooth scrolling for links */
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayvolt Energy Systems</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#cbd5e1',
+                            green: '#4ade80',
+                            dark: '#1e293b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- external libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-sans bg-[#0a0a0a] text-white antialiased selection:bg-white/30 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-transparent"
+        role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="navbar-inner flex justify-between items-center">
+
+                <!-- Logo -->
+                <a href="#home" class="navbar-logo flex items-center gap-2.5 flex-shrink-0" aria-label="Windore Home">
+                    <div class="w-9 h-9 bg-white rounded-md flex items-center justify-center shadow-sm">
+                        <i data-lucide="zap" class="w-5 h-5 text-black fill-black"></i>
+                    </div>
+                    <span class="font-display text-[1.35rem] font-bold tracking-tight text-white">Rayvolt Energy
+                        Systems</span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="navbar-links hidden lg:flex items-center gap-7" id="nav-desktop-links">
+                    <a href="#home" class="nav-link" aria-label="Home">Home</a>
+                    <a href="#about" class="nav-link" aria-label="About">About</a>
+                    <a href="#product" class="nav-link" aria-label="Product">Product</a>
+
+
+                    <a href="#services" class="nav-link" aria-label="Services">Services</a>
+                    <a href="#projects" class="nav-link" aria-label="Projects">Projects</a>
+                    <a href="#contact" class="nav-link" aria-label="Contact Us">Contact Us</a>
+                </div>
+
+                <!-- Right: Registration + Hamburger -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="nav-register-btn hidden lg:inline-flex items-center"
+                        aria-label="Registration">
+                        Registration
+                    </a>
+
+                    <!-- Hamburger (mobile/tablet) -->
+                    <button id="hamburger-btn"
+                        class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="mobile-menu-drawer lg:hidden" aria-hidden="true" role="menu">
+            <div class="mobile-menu-inner">
+                <a href="#home" class="mobile-nav-link" role="menuitem">Home</a>
+                <a href="#about" class="mobile-nav-link" role="menuitem">About</a>
+                <a href="#product" class="mobile-nav-link" role="menuitem">Product</a>
+
+
+                <a href="#services" class="mobile-nav-link" role="menuitem">Services</a>
+                <a href="#projects" class="mobile-nav-link" role="menuitem">Projects</a>
+                <a href="#contact" class="mobile-nav-link" role="menuitem">Contact Us</a>
+                <a href="#contact" class="nav-register-btn mobile-register-btn" role="menuitem">Registration</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home"
+            class="relative h-[110vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="assets\hero section.jpg" alt="Wind Farm" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mt-20">
+                <div
+                    class="hero-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white/80">Utility prices have
+                        steadily increased</span>
+                </div>
+
+                <h1 class="hero-title text-6xl md:text-[5.5rem] font-bold mb-8 leading-[1.05] tracking-tight">
+                    Energy Saving <br />
+                    <span class="text-white/40 font-medium italic">Renewable Solar</span>
+                </h1>
+
+                <p class="hero-desc text-lg text-white/50 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                    We have become a preferred partner for leading global utilities, regional companies, retailers,
+                    resellers, and other commodity companies.
+                </p>
+
+                <a href="#contact"
+                    class="hero-cta px-8 py-4 bg-white text-black font-semibold rounded-full inline-flex items-center gap-2 hover:bg-zinc-200 transition-colors group mx-auto">
+                    Get a Free Quote
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div
+                class="hero-bg-text absolute bottom-[-5%] left-0 right-0 text-center font-display text-[24vw] font-bold leading-none select-none pointer-events-none text-white whitespace-nowrap opacity-[0.05]">
+                Rayvolt
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section id="about" class="py-24 bg-white text-black px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-start mb-24">
+                    <h2 class="reveal text-4xl md:text-5xl font-bold max-w-md leading-tight">Why Choose Residential
+                        Solar Panels?</h2>
+                    <div class="reveal">
+                        <p class="text-xl text-gray-500 font-light leading-relaxed">
+                            There are many significant benefits to installing residential solar panels on your home's
+                            roof, with minimal maintenance and long-term reliability, residential solar is an excellent
+                            choice for those seeking both financial and ecological benefits.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stagger-grid grid md:grid-cols-3 gap-x-8 gap-y-16">
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="dollar-sign" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Cost Saving</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Solar energy can significantly reduce
+                            electricity bills over time, offering long-term savings on utility costs.</p>
+                    </div>
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="leaf" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Environmental Benefits</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Solar power is a clean, renewable energy
+                            source that reduces carbon footprint and helps combat climate change.</p>
+                    </div>
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="settings" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Energy Independence</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Solar panels provide homeowners with more
+                            control over their energy usage, reducing reliance on traditional energy sources.</p>
+                    </div>
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="building-2" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Increased Home Value</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Homes with solar panels typically sell at a
+                            premium and are more attractive to eco-conscious homebuyers.</p>
+                    </div>
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Government Incentives</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Many governments offer tax incentives,
+                            rebates, and tax credits for installing solar panels, making it more affordable.</p>
+                    </div>
+                    <div class="reveal opacity-0 translate-y-[30px]">
+                        <div class="mb-6 text-gray-400"><i data-lucide="zap" class="w-6 h-6"></i></div>
+                        <h3 class="text-xl font-bold mb-4">Long-Term Reliability</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">Solar panels have minimal maintenance
+                            requirements and often come with warranties lasting up to 25 years.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solar Solutions -->
+        <section id="product" class="relative py-32 px-6 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?q=80&w=2070&auto=format&fit=crop"
+                    alt="Solutions BG" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-black"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto">
+                <div class="text-center mb-24">
+                    <h2 class="reveal text-5xl font-bold mb-8">Our Solar Solutions</h2>
+                    <p class="reveal text-white/40 max-w-2xl mx-auto font-light text-lg">Comprehensive renewable energy
+                        products designed for homes, businesses, and large-scale installations.</p>
+                </div>
+
+                <div class="stagger-grid grid md:grid-cols-4 gap-6">
+                    <!-- Existing Card 1 -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Residential Solar Systems</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Power your home with clean
+                                energy, cut electricity bills, and enjoy long-term savings with reliable solar panels.
+                            </p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Existing Card 2 -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Commercial Solar Panels</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Reduce business costs,
+                                boost sustainability, and make your company future-ready with efficient solar solutions.
+                            </p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Existing Card 3 -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Solar Battery Storage</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Store solar energy for use
+                                anytime, ensuring backup during outages and greater energy independence.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Existing Card 4 -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Maintenance and Support</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Keep your system
+                                performing at its best with regular monitoring, servicing, and expert assistance.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- New Card: Rooftop Solar -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Rooftop Solar</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Turn your rooftop into a
+                                personal power plant — sleek, space-efficient panels engineered for maximum output on
+                                any roof type.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- New Card: Inverters -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Inverters</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">High-efficiency string,
+                                micro, and hybrid inverters that convert solar DC power into clean AC electricity with
+                                minimal energy loss.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- New Card: LED Lighting -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">LED Lighting</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Solar-powered LED
+                                solutions for homes, streets, and commercial spaces — ultra-low consumption with
+                                brilliant brightness and long lifespan.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- New Card: Batteries -->
+                    <div
+                        class="reveal bg-white p-10 group hover:bg-neutral-100 transition-all duration-500 h-full flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-8 text-black leading-tight">Batteries</h3>
+                            <p class="text-gray-500 font-light mb-12 leading-relaxed text-sm">Deep-cycle lithium and
+                                LiFePO₄ battery packs that store surplus solar energy, ensuring 24/7 power with zero
+                                grid dependency.</p>
+                        </div>
+                        <a href="#contact"
+                            class="flex items-center gap-2 text-xs font-bold text-black border-b border-black/10 w-fit pb-1 group-hover:border-black transition-all uppercase tracking-widest">
+                            Explore Now <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Stats Section -->
+        <section class="py-24 px-6 bg-black border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-16 md:gap-32">
+                    <div class="md:w-1/3 text-center md:text-left">
+                        <h2 class="reveal text-4xl font-bold mb-8 leading-tight">Eco Technology Integration</h2>
+                        <p class="reveal text-white/40 font-light text-base leading-relaxed">We integrate smart solar
+                            solutions with eco-friendly technology to boost efficiency, cut costs, and protect the
+                            environment.</p>
+                    </div>
+                    <div class="md:w-2/3 flex flex-col md:flex-row gap-16 md:gap-24">
+                        <div class="reveal flex-1 text-center md:text-left opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-6xl md:text-7xl font-bold mb-6 tracking-tighter tabular-nums">
+                                390MW+</div>
+                            <div class="text-base font-bold mb-4">Clean Energy Generated</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">Produced massive amounts of
+                                renewable energy to power thousands of homes and businesses.</p>
+                        </div>
+                        <div class="reveal flex-1 text-center md:text-left opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-6xl md:text-7xl font-bold mb-6 tracking-tighter tabular-nums">
+                                1,050+</div>
+                            <div class="text-base font-bold mb-4">Businesses Empowered</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">Supported companies in reducing
+                                costs and achieving sustainability goals through solar power.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted By Section -->
+        <section class="reveal py-20 bg-black overflow-hidden border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <h3 class="text-center text-xs font-bold uppercase tracking-[0.4em] text-white/20 mb-16">Trusted for
+                    Quality and Performance</h3>
+                <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-10 opacity-30">
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">g_print</span>
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">AOL MUSIC</span>
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">TRU-TEST</span>
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">PSEG</span>
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">Western
+                        Digital</span>
+                    <span class="text-2xl font-display font-medium tracking-tighter whitespace-nowrap">Master-G</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="services" class="py-32 px-6 bg-[#f7f7f7] text-black overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-24 gap-12">
+                    <div class="max-w-2xl">
+                        <h2 class="reveal text-4xl md:text-7xl font-bold leading-[1.1] tracking-tight">Simple Process.
+                            <br /> Maximum Efficiency.
+                        </h2>
+                    </div>
+                    <div class="reveal max-w-xs">
+                        <p class="text-base text-gray-500 mb-8 font-light leading-relaxed">We make switching to solar
+                            easy with a clear, hassle-free process designed to save you time, money, and energy.</p>
+                        <div
+                            class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] cursor-pointer group">
+                            Keep Scrolling to explore <i data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div id="process-carousel"
+                        class="stagger-process flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-8">
+                        <!-- Step 1 -->
+                        <div
+                            class="reveal min-w-[320px] md:min-w-[450px] bg-white p-12 rounded-[2rem] snap-start border border-black/5 opacity-0 translate-y-[30px]">
+                            <div class="mb-10">
+                                <h3 class="text-3xl font-bold mb-6">Free Consultation</h3>
+                                <p class="text-gray-500 text-base font-light leading-relaxed">Our experts assess your
+                                    home or business energy needs, location, and budget to design a solar plan tailored
+                                    just for you.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Expert
+                                    Guidance</span>
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Energy
+                                    Audit</span>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div
+                            class="reveal min-w-[320px] md:min-w-[450px] bg-white p-12 rounded-[2rem] snap-start border border-black/5 opacity-0 translate-y-[30px]">
+                            <div class="mb-10">
+                                <h3 class="text-3xl font-bold mb-6">Custom Design</h3>
+                                <p class="text-gray-500 text-base font-light leading-relaxed">We create a smart solar
+                                    system layout that maximizes efficiency and blends seamlessly with your property.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Smart
+                                    Layout</span>
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">High
+                                    Efficiency</span>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div
+                            class="reveal min-w-[320px] md:min-w-[450px] bg-white p-12 rounded-[2rem] snap-start border border-black/5 opacity-0 translate-y-[30px]">
+                            <div class="mb-10">
+                                <h3 class="text-3xl font-bold mb-6">Professional Installation</h3>
+                                <p class="text-gray-500 text-base font-light leading-relaxed">Certified technicians
+                                    install your solar panels quickly and safely, ensuring top-quality performance from
+                                    day one.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Hassle-Free
+                                    Setup</span>
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Certified
+                                    Experts</span>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div
+                            class="reveal min-w-[320px] md:min-w-[450px] bg-white p-12 rounded-[2rem] snap-start border border-black/5 opacity-0 translate-y-[30px]">
+                            <div class="mb-10">
+                                <h3 class="text-3xl font-bold mb-6">Save & Enjoy</h3>
+                                <p class="text-gray-500 text-base font-light leading-relaxed">Once your system is live,
+                                    you start generating clean energy and enjoy significantly lower electricity bills
+                                    for years.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Lower
+                                    Costs</span>
+                                <span
+                                    class="px-5 py-2 bg-neutral-100 rounded-full text-[10px] font-bold uppercase tracking-widest text-neutral-600">Clean
+                                    Energy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="projects" class="py-32 bg-[#fcfcfc] text-black px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                    <div class="max-w-2xl">
+                        <div class="reveal inline-flex items-center gap-2 mb-6 px-3 py-1 bg-black/5 rounded-full">
+                            <i data-lucide="camera" class="w-3 h-3 text-black/40"></i>
+                            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-black/40">Portfolio</span>
+                        </div>
+                        <h2 class="reveal text-4xl md:text-6xl font-bold tracking-tight">Precision In Every <br />
+                            Installation</h2>
+                    </div>
+                    <p class="reveal text-black/40 max-w-xs font-light text-sm leading-relaxed">View our recent projects
+                        spanning across residential rooftops and large-scale commercial facilities.</p>
+                </div>
+
+                <div class="stagger-grid grid md:grid-cols-2 gap-8">
+                    <!-- Project 1: Residential Setup -->
+                    <div
+                        class="reveal relative aspect-[4/3] rounded-[2.5rem] overflow-hidden group opacity-0 translate-y-[30px]">
+                        <img src="assets\residential setup.jpg" alt="Residential Rooftop Solar Setup"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all duration-500">
+                        </div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <div class="text-[10px] font-bold uppercase tracking-[0.3em] mb-2 text-white/60">6kW</div>
+                            <h3 class="text-2xl font-bold">Residential Setup</h3>
+                        </div>
+                        <div class="absolute top-10 right-10">
+                            <a href="#contact"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-500">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project 2: Commercial Array -->
+                    <div
+                        class="reveal relative aspect-[4/3] rounded-[2.5rem] overflow-hidden group opacity-0 translate-y-[30px]">
+                        <img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?q=80&w=2000&auto=format&fit=crop"
+                            alt="Commercial Solar Array"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all duration-500">
+                        </div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <div class="text-[10px] font-bold uppercase tracking-[0.3em] mb-2 text-white/60">45kW</div>
+                            <h3 class="text-2xl font-bold">Commercial Array</h3>
+                        </div>
+                        <div class="absolute top-10 right-10">
+                            <a href="#contact"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-500">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project 3: Rooftop Solar Installation -->
+                    <div
+                        class="reveal relative aspect-[4/3] rounded-[2.5rem] overflow-hidden group opacity-0 translate-y-[30px]">
+                        <img src="assets\Rooftop.jpg" alt="Rooftop Solar Installation"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all duration-500">
+                        </div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <div class="text-[10px] font-bold uppercase tracking-[0.3em] mb-2 text-white/60">Rooftop
+                            </div>
+                            <h3 class="text-2xl font-bold">Rooftop Solar</h3>
+                        </div>
+                        <div class="absolute top-10 right-10">
+                            <a href="#contact"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-500">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Project 4: Inverter & Battery Installation -->
+                    <div
+                        class="reveal relative aspect-[4/3] rounded-[2.5rem] overflow-hidden group opacity-0 translate-y-[30px]">
+                        <img src="assets\inverters.jpg" alt="Inverter and Battery Storage System"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all duration-500">
+                        </div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <div class="text-[10px] font-bold uppercase tracking-[0.3em] mb-2 text-white/60">Storage
+                            </div>
+                            <h3 class="text-2xl font-bold">Inverters & Batteries</h3>
+                        </div>
+                        <div class="absolute top-10 right-10">
+                            <a href="#contact"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-500">
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats in black bg -->
+        <section class="py-32 px-6 bg-black">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-24">
+                <div
+                    class="reveal lg:w-1/2 rounded-[2.5rem] overflow-hidden aspect-square lg:aspect-auto h-full min-h-[600px]">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2070&auto=format&fit=crop"
+                        alt="Solar Impact" class="w-full h-full object-cover">
+                </div>
+                <div class="lg:w-1/2 flex flex-col justify-center">
+                    <h2 class="reveal text-4xl md:text-6xl font-bold mb-16 leading-tight tracking-tight">Our Impact in
+                        the <br /> Last Year</h2>
+                    <div class="grid grid-cols-2 gap-y-16 gap-x-12">
+                        <div class="reveal opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-5xl font-bold mb-3 tracking-tight">1,250+</div>
+                            <div class="text-base font-bold mb-4">Solar Systems Installed</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">Helping families and companies
+                                switch to clean energy seamlessly.</p>
+                        </div>
+                        <div class="reveal opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-5xl font-bold mb-3 tracking-tight">$3.5M+</div>
+                            <div class="text-base font-bold mb-4">In Energy Savings</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">Our clients reduced electricity
+                                costs significantly with solar solutions.</p>
+                        </div>
+                        <div class="reveal opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-5xl font-bold mb-3 tracking-tight">8,500+</div>
+                            <div class="text-base font-bold mb-4">Tons of CO2 Reduced</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">Making a positive impact on the
+                                environment by lowering carbon emissions.</p>
+                        </div>
+                        <div class="reveal opacity-0 translate-y-[30px]">
+                            <div class="stat-val text-5xl font-bold mb-3 tracking-tight">95%</div>
+                            <div class="text-base font-bold mb-4">Customer Satisfaction</div>
+                            <p class="text-sm text-white/40 leading-relaxed font-light">We proudly maintain high ratings
+                                thanks to reliable service and support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="benefits" class="py-32 px-6 bg-[#0f0f0f]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end mb-20">
+                    <h2 class="reveal text-4xl md:text-6xl font-bold tracking-tight">What Our Happy <br /> Customers Say
+                    </h2>
+                    <div class="flex gap-4">
+                        <button id="testimonial-prev"
+                            class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+                            <i data-lucide="chevron-right" class="w-5 h-5 rotate-180"></i>
+                        </button>
+                        <button id="testimonial-next"
+                            class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="testimonial-carousel"
+                    class="carousel-container flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="reveal min-w-[350px] md:min-w-[450px] bg-white/5 border border-white/5 p-12 rounded-[2rem] snap-start flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <i data-lucide="quote" class="w-10 h-10 text-white/10 mb-10"></i>
+                            <p class="text-xl text-white/70 font-light mb-16 italic leading-relaxed">"Switching to solar
+                                was the best decision we made. Our bills dropped instantly, and the team made the whole
+                                process stress-free."</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <img src="https://i.pravatar.cc/150?u=sarah" alt="Sarah"
+                                class="w-14 h-14 rounded-full object-cover grayscale opacity-80">
+                            <div>
+                                <div class="font-bold text-lg text-white">Navya</div>
+                                <div class="text-sm text-white/30 uppercase tracking-widest">Photographer, Hyderabad
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="reveal min-w-[350px] md:min-w-[450px] bg-white/5 border border-white/5 p-12 rounded-[2rem] snap-start flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <i data-lucide="quote" class="w-10 h-10 text-white/10 mb-10"></i>
+                            <p class="text-xl text-white/70 font-light mb-16 italic leading-relaxed">"As a small
+                                business owner, reducing overhead was crucial. With solar, we save thousands every year
+                                and show our clients we care about sustainability."</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <img src="https://i.pravatar.cc/150?u=david" alt="David"
+                                class="w-14 h-14 rounded-full object-cover grayscale opacity-80">
+                            <div>
+                                <div class="font-bold text-lg text-white">Chandana</div>
+                                <div class="text-sm text-white/30 uppercase tracking-widest">Business Owner, Vijayawada
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="reveal min-w-[350px] md:min-w-[450px] bg-white/5 border border-white/5 p-12 rounded-[2rem] snap-start flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <i data-lucide="quote" class="w-10 h-10 text-white/10 mb-10"></i>
+                            <p class="text-xl text-white/70 font-light mb-16 italic leading-relaxed">"The installation
+                                was seamless. I love being able to track my energy production in real-time through the
+                                app. Highly recommend Rayvolt!"</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <img src="https://i.pravatar.cc/150?u=michael" alt="Michael"
+                                class="w-14 h-14 rounded-full object-cover grayscale opacity-80">
+                            <div>
+                                <div class="font-bold text-lg text-white">Swetha</div>
+                                <div class="text-sm text-white/30 uppercase tracking-widest">Homeowner, Hyderabad</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 4 -->
+                    <div
+                        class="reveal min-w-[350px] md:min-w-[450px] bg-white/5 border border-white/5 p-12 rounded-[2rem] snap-start flex flex-col justify-between opacity-0 translate-y-[30px]">
+                        <div>
+                            <i data-lucide="quote" class="w-10 h-10 text-white/10 mb-10"></i>
+                            <p class="text-xl text-white/70 font-light mb-16 italic leading-relaxed">"Rayvolt helped us
+                                transition our entire warehouse to solar. The ROI was much faster than expected, and
+                                their support is top-notch."</p>
+                        </div>
+                        <div class="flex items-center gap-5">
+                            <img src="https://i.pravatar.cc/150?u=elena" alt="Elena"
+                                class="w-14 h-14 rounded-full object-cover grayscale opacity-80">
+                            <div>
+                                <div class="font-bold text-lg text-white">Pavan</div>
+                                <div class="text-sm text-white/30 uppercase tracking-widest">Sustainability Director,
+                                    Hyderabad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="relative py-48 px-6 overflow-hidden">
+            <div class="absolute inset-0 z-0 scale-110">
+                <img src="https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?q=80&w=2070&auto=format&fit=crop"
+                    alt="CTA BG" class="w-full h-full object-cover opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+                <h2 class="reveal text-5xl md:text-8xl font-bold mb-12 tracking-tight">Ready to Embrace a <br /> Greener
+                    Future?</h2>
+                <a href="#product"
+                    class="reveal px-10 py-5 bg-white text-black font-bold rounded-full hover:bg-neutral-200 transition-all uppercase text-[10px] tracking-[0.3em] inline-block">Explore
+                    our solar solutions</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-32 px-6 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-24 mb-32">
+                <div>
+                    <span class="text-white/20 text-[10px] uppercase tracking-[0.3em] font-bold block mb-10">Contact
+                        us</span>
+                    <h2 class="text-5xl md:text-7xl font-bold mb-16 leading-[1.1] tracking-tight">Let's Build a <br />
+                        Brighter Future <br /> Together</h2>
+
+                    <div class="space-y-12">
+                        <div class="max-w-md">
+                            <div class="text-sm font-bold mb-4 uppercase tracking-widest">Contact Information</div>
+                            <div class="space-y-3">
+                                <p class="text-sm text-white/40 font-light flex items-center gap-3"><i
+                                        data-lucide="map-pin" class="w-4 h-4 text-white/20"></i> Address: II,
+                                    1-10-28/330/11, Bharat Nagar Colony, Kapra, Hyderabad, Secunderabad, Telangana
+                                    500062</p>
+                                <p class="text-sm text-white/40 font-light flex items-center gap-3"><i
+                                        data-lucide="phone" class="w-4 h-4 text-white/20"></i> Phone: +91-9246295572,
+                                    +91-9705159993
+                                </p>
+                                <p class="text-sm text-white/40 font-light flex items-center gap-3"><i
+                                        data-lucide="mail" class="w-4 h-4 text-white/20"></i> Email: Laxmickt@gmail.com
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-sm font-bold mb-6 uppercase tracking-widest">Quick links</div>
+                            <ul class="space-y-3 text-xs text-white/30 font-bold uppercase tracking-widest">
+                                <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Products</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/[0.02] p-12 rounded-[2.5rem] border border-white/5 h-fit">
+                    <form id="contact-form" class="grid grid-cols-2 gap-6">
+                        <div class="space-y-3 col-span-1">
+                            <label class="text-[10px] uppercase tracking-[0.2em] font-bold block opacity-50">First
+                                name</label>
+                            <input type="text" id="first-name"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-white/30 transition-all font-light"
+                                required>
+                        </div>
+                        <div class="space-y-3 col-span-1">
+                            <label class="text-[10px] uppercase tracking-[0.2em] font-bold block opacity-50">Last
+                                name</label>
+                            <input type="text" id="last-name"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-white/30 transition-all font-light"
+                                required>
+                        </div>
+                        <div class="space-y-3 col-span-2">
+                            <label class="text-[10px] uppercase tracking-[0.2em] font-bold block opacity-50">Email
+                                address</label>
+                            <input type="email" id="email-address"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-white/30 transition-all font-light"
+                                required>
+                        </div>
+                        <div class="space-y-3 col-span-2">
+                            <label class="text-[10px] uppercase tracking-[0.2em] font-bold block opacity-50">Phone
+                                number</label>
+                            <input type="tel" id="phone-number"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-white/30 transition-all font-light"
+                                placeholder="(How can we help you?)" required>
+                        </div>
+                        <div class="space-y-3 col-span-2">
+                            <label
+                                class="text-[10px] uppercase tracking-[0.2em] font-bold block opacity-50">Message</label>
+                            <textarea rows="4" id="message"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm outline-none focus:border-white/30 transition-all resize-none font-light"
+                                required></textarea>
+                        </div>
+                        <button type="submit"
+                            class="col-span-2 mt-4 py-5 bg-white text-black font-bold rounded-xl hover:bg-neutral-200 transition-all text-[10px] uppercase tracking-[0.3em]">Send
+                            Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div
+                class="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">
+                <div>© 2024 Windore Solar, All Rights Reserved.</div>
+                <div class="flex gap-12">
+                    <a href="#" class="hover:text-white transition-colors">Terms & conditions</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    Language: <span class="text-white">EN</span>
+                    <i data-lucide="globe" class="w-3 h-3 text-white/50"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
